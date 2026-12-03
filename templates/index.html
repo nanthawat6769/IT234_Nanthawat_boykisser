@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><span class="eb">Office Operations Platform</span>
+<h2>Stop double-booking.<br><span>Start knowing.</span></h2>
+<p>SmartOffice gives your team one place to book meeting rooms, track equipment and see who is using what, in every moment.</p>
+<a class="btn" href="/bookings/new">Book a Room</a> <a class="btn o" href="/bookings">View Bookings</a>
+<div class="stats"><div><b>{{counts.bookings}}</b><span>Bookings</span></div><div><b>{{counts.rooms}}</b><span>Meeting rooms</span></div><div><b>{{counts.employees}}</b><span>Employees</span></div><div><b>{{counts.equipment}}</b><span>Equipment</span></div></div></section>
+
+<h2 class="sec" style="margin-top:0">One platform, five modular hubs</h2><div class="sub">Each hub manages one table of the database and links to the others.</div>
+<div class="grid g3">
+<a class="card hub" href="/bookings"><small>Bookings hub</small><h3>Know what’s booked. Avoid clashes.</h3><p>Reserve rooms with automatic overlap and capacity checks.</p><em>Learn more →</em></a>
+<a class="card hub" href="/rooms"><small>Rooms hub</small><h3>Know your space. Use it well.</h3><p>Floors, capacity and room types in one place.</p><em>Learn more →</em></a>
+<a class="card hub" href="/equipment"><small>Equipment hub</small><h3>Know what works. Fix what doesn’t.</h3><p>Track every projector, camera and screen by room.</p><em>Learn more →</em></a>
+<a class="card hub" href="/employees"><small>People hub</small><h3>Know who’s booking.</h3><p>Employee records linked to departments and bookings.</p><em>Learn more →</em></a>
+<a class="card hub" href="/departments"><small>Departments hub</small><h3>Know every team.</h3><p>Floors, phones and headcount per department.</p><em>Learn more →</em></a>
+<div class="card" style="margin:0;background:var(--ink);color:#fff;border:0"><small style="color:#9db4ff;font-weight:700;font-size:12px;letter-spacing:.08em">LIVE FROM SQLITE</small><h3 style="font-size:22px;margin:8px 0;color:#fff">{{counts.departments}} departments, {{counts.bookings}} bookings</h3><p style="color:#aab3cf;margin:0">Every number on this page is queried with SQL JOINs.</p></div></div>
+
+<h2 class="sec">Know what’s going on, everywhere</h2><div class="sub">Usage insights drawn from JOINs across bookings, employees, departments and rooms.</div>
+<div class="grid g2">
+<div class="card"><h3>Top departments by bookings</h3>{% set mx = (by_dept[0]['n'] if by_dept and by_dept[0]['n'] else 1) %}
+{% for r in by_dept %}<div class="row"><span style="width:170px">{{r.dept_name}}</span><div class="bg"><div class="fg" style="width:{{ r.n/mx*100 }}%"></div></div><b>{{r.n}}</b></div>{% endfor %}</div>
+<div class="card"><h3>Most used rooms</h3>{% set mx = (by_room[0]['n'] if by_room and by_room[0]['n'] else 1) %}
+{% for r in by_room %}<div class="row"><span style="width:170px">{{r.room_name}} <small>({{r.capacity}} seats)</small></span><div class="bg"><div class="fg" style="width:{{ r.n/mx*100 }}%"></div></div><b>{{r.n}}</b></div>{% endfor %}</div></div>
+<div class="card"><div class="bar"><h3 style="margin:0">Latest bookings</h3><a class="btn s" href="/bookings">View all</a></div>
+<table><tr><th>Date</th><th>Time</th><th>Room</th><th>Booked by</th><th>Department</th><th>Status</th></tr>
+{% for r in recent %}<tr><td>{{r.Date}}</td><td>{{r.Time}}</td><td>{{r.Room}}</td><td>{{r.Booked_By}}</td><td>{{r.Department}}</td><td><span class="pill {{r.Status}}">{{r.Status}}</span></td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Equipment needing attention</h3><table><tr><th>Equipment</th><th>Serial</th><th>Room</th><th>Status</th></tr>
+{% for r in broken %}<tr><td>{{r.equip_name}}</td><td>{{r.serial_no}}</td><td>{{r.room_name}}</td><td><span class="pill {{r.status.split()[0]}}">{{r.status}}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}

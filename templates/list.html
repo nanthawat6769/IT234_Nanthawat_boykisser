@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="bar"><div><h1>{{c.title}}</h1><div class="sub">{{rows|length}} records</div></div>
+<div style="display:flex;gap:10px"><form class="s" method="get"><input name="q" value="{{kw}}" placeholder="Search..."><button class="btn g">Search</button></form>
+<a class="btn" href="{{ url_for('create', t=t) }}">+ Add new</a></div></div>
+<div class="card" style="overflow-x:auto"><table><tr>{% for h in cols %}<th>{{h.replace('_',' ')}}</th>{% endfor %}<th>Actions</th></tr>
+{% for r in rows %}<tr>{% for h in cols %}<td>{% if h=='Status' %}<span class="pill {{r[h].split()[0]}}">{{r[h]}}</span>{% else %}{{ r[h] if r[h] is not none else '-' }}{% endif %}</td>{% endfor %}
+<td class="acts"><a class="btn s e" href="{{ url_for('edit', t=t, i=r['ID']) }}">Edit</a>
+<form method="post" action="{{ url_for('delete', t=t, i=r['ID']) }}" onsubmit="return confirm('Delete record #{{r['ID']}}?')"><button class="btn s d">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="99">No data</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{mode}} — {{c.title}}</h1><div class="sub">{{ 'Record #'~i if i else 'New record' }}</div>
+<div class="card" style="max-width:560px"><form method="post">
+{% for col,label,typ,extra in c.fields %}<label>{{label}}</label>
+{% if typ=='fk' %}<select name="{{col}}" required>{% for id,name in opts[col] %}<option value="{{id}}" {{ 'selected' if v.get(col)|string==id|string }}>{{name}}</option>{% endfor %}</select>
+{% elif typ=='select' %}<select name="{{col}}">{% for o in opts[col] %}<option {{ 'selected' if v.get(col)==o }}>{{o}}</option>{% endfor %}</select>
+{% else %}<input name="{{col}}" type="{{typ}}" value="{{ v.get(col,'') if v.get(col) is not none else '' }}" {{ '' if col=='purpose' else 'required' }}>{% endif %}{% endfor %}
+<div style="margin-top:18px;display:flex;gap:8px"><button class="btn">Save</button><a class="btn g" href="{{ url_for('list_', t=t) }}">Cancel</a></div></form></div>{% endblock %}
